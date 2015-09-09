@@ -2,7 +2,7 @@ fastn properties are the binding between your `component`s and `binding`s
 
 ## Usage on a component:
 
-```
+``` javascript
 // Set someProperty to 'foo'
 aComponent.someProperty('foo'); -> returns someProperty
 
@@ -15,7 +15,7 @@ aComponent.someProperty(); // -> returns 'foo'
 
 properties will automatically be created for all keys passed in settings to a component, eg:
 
-```
+``` javascript
 // Automatic property creation:
 
 var aComponent = fastn('div', {
@@ -24,7 +24,7 @@ var aComponent = fastn('div', {
 
 ```
 
-```
+``` javascript
 // Manually
 var someProperty = fastn.property(defaultValue, optional changesToTrack, optional updaterFunction);
 
@@ -40,7 +40,7 @@ This means that if a property is set to an object, and you change the objects ke
 You can specify what constitutes a change via the changesToTrack value. fastn properties use [what-changed](https://www.npmjs.com/package/what-changed) to track changes to their values
 You can pass a what-changed string to the property and it will be used.
 
-```
+``` javascript
 // Track changes to the values type, keys, and shallow values.
 // This is handy if you are tracking arrays.
 fastn.property(undefined, 'type keys shallowStructure')
@@ -51,7 +51,7 @@ fastn.property(undefined, 'type keys shallowStructure')
 properties have an updater function that is used to enact their purpose when their value changes
 For example, say we want to make a height property that modifys the height of an element:
 
-```
+``` javascript
 
 aComponent.setPropert('height', fastn.property(100, function(height){
     if(isNaN(height)){
