@@ -1,8 +1,10 @@
-component
+`
+var someComponent = fastn('myComponent');
+`
 
 A fastn component is an object that represents a chunk of UI.
 
-A component is an instance of EventEmitter, and is passed to component constructors .
+A component is an instance of EventEmitter, and is passed through component constructors to have features added or modified.
 
 ## Methods:
 
