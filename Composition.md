@@ -1,6 +1,6 @@
 fastn components can be composed so that they receive properties and functionality of multiple types.
 
-```
+``` javascript
 fastn('ul:list', ...)
 ```
 
