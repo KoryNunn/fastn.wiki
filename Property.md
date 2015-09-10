@@ -1,4 +1,4 @@
-fastn properties are the binding between your `component`s and `binding`s
+fastn properties are the link between your `component`s and `binding`s
 
 ## Usage on a component:
 
