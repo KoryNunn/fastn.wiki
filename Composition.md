@@ -24,6 +24,7 @@ fastn('ul:list', {
 	}
 })
 ```
+[^ Try It](http://goo.gl/7hm6L6)
 
 Would render as:
 
