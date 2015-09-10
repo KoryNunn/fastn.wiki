@@ -11,3 +11,26 @@ Then, the component will be passed to the `list` handler, which will add `.items
 Not all component handlers will place nice together, and some may override properties or functionality added by previous handlers.
 
 Handlers will be called in the order they appear in the string passed to fastn.
+
+To expand on the above example, assuming you have genericComponent and listComponent in your component handlers:
+
+``` javascript
+fastn('ul:list', {
+	items: ['a','b','c'],
+	template: function(){
+		return fastn('li',
+			fastn.binding('item')
+		);
+	}
+})
+```
+
+Would render as:
+
+``` html
+<ul>
+	<li>a</li>
+	<li>b</li>
+	<li>c</li>
+</ul>
+```
