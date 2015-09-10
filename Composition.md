@@ -24,7 +24,7 @@ fastn('ul:list', {
 	}
 })
 ```
-[^ Try It](http://goo.gl/7hm6L6)
+[^ Try It](http://korynunn.github.io/fastn/try/#InJldHVybiBmYXN0bigndWw6bGlzdCcsIHtcbiAgICBpdGVtczogWydhJywnYicsJ2MnXSxcbiAgICB0ZW1wbGF0ZTogZnVuY3Rpb24oKXtcbiAgICAgICAgcmV0dXJuIGZhc3RuKCdsaScsXG4gICAgICAgICAgICBmYXN0bi5iaW5kaW5nKCdpdGVtJylcbiAgICAgICAgKTtcbiAgICB9XG59KTsi)
 
 Would render as:
 
