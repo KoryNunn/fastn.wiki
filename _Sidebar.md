@@ -1,3 +1,3 @@
-[Component](./component)
-[Property](./property)
-[Binding](./binding)
+# [Component](./component)
+# [Property](./property)
+# [Binding](./binding)
