@@ -17,6 +17,11 @@ Get value:
 someBinding(); -> 'foo'
 ```
 
+Manually watch for changes:
+``` javascript
+someBinding.on('change', function(bindingValue){ ... })
+```
+
 ## usage on a property:
 
 Properties can be assigned bindings, and will have their value updated when the binding changes:
