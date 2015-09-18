@@ -55,7 +55,7 @@ attach(object or Model, firmness) -> binding
 
 Attaches the binding to the provided object.
 
-If a Model is passed, attach will use the object that the model is currently attached to.
+If a Model is passed, attach will use the object that the model is currently attached to, and bind events to the model to listen to future attaches.
 
 If a firmness is provided, the binding will only be attached if the firmness is equal to or higher than that which it is currently attached at.
 
