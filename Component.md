@@ -20,7 +20,7 @@ If a firmness is provided, the component will only be attached if the firmness i
 
 Returns the component.
 
-### `detach(firmess) -> component`
+### `detach(firmness) -> component`
 
 Detaches the component from the model it is attached to
 
