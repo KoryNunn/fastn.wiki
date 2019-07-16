@@ -34,7 +34,7 @@ Example:
 function createSearchbar(app){
     return fastn('nav',
         fastn('label', 'Search'),
-        createTextbox()
+        createTextbox(fastn.binding('search'))
         .on('value', app.setSearch)
     );
 )
