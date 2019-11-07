@@ -1,5 +1,3 @@
-# How did we get to fastn?
-
 ## How do we put something on the screen
 
 ```javascript
