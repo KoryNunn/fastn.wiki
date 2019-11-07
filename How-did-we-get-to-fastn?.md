@@ -184,7 +184,7 @@ const ui = buildElement('div',
   buildElement('span', 'This is a test'),
   buildElement('span', 'This is another test'),
   buildElement('button', {
-    title: observe('title').on('change', console.log.bind(null, 'CAUGHT::: ')).attach(stateEvents)
+    title: observe('title').attach(stateEvents)
   }, 'I am pretty')
     .on('click', () => {
       changeState(state, 'title', 'blue')
