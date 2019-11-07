@@ -175,15 +175,16 @@ function observe (eventName) {
       currentEmitter.removeListener('change', onChange)
     }
     emitter.on(eventName, onChange)
+    localEventEmitter.emit('change', state[eventName])
     return localEventEmitter
   }
   return localEventEmitter
 }
 
-const ui = buildElement('div',
-  buildElement('span', 'This is a test'),
-  buildElement('span', 'This is another test'),
-  buildElement('button', {
+const ui = fastn('div',
+  fastn('span', 'This is a test'),
+  fastn('span', 'This is another test'),
+  fastn('button', {
     title: observe('title').attach(stateEvents)
   }, 'I am pretty')
     .on('click', () => {
@@ -191,3 +192,5 @@ const ui = buildElement('div',
     })
 )
 ```
+
+## But wait! State has been hard coded into the observe function
