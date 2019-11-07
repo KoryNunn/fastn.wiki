@@ -154,17 +154,17 @@ const ui = buildElement('div',
 
 ```javascript
 const state = {
-  backgroundColor: 'yellow'
+  title: 'yellow'
 }
 
 const stateEvents = new EventEmitter()
 
 function changeState(state, property, newValue) {
   state[property] = newValue || state[property]
-  stateEvents.emit('change', state[property])
+  stateEvents.emit(property, state[property])
 }
 
-function observe (emitter, eventName) {
+function observe (eventName) {
   const localEventEmitter = new EventEmitter()
   let currentEmitter
   const onChange = newValue => {
@@ -174,7 +174,8 @@ function observe (emitter, eventName) {
     if(currentEmitter){
       currentEmitter.removeListener('change', onChange)
     }
-    emitter.addEventListener(eventName, onChange)
+    emitter.on(eventName, onChange)
+    return localEventEmitter
   }
   return localEventEmitter
 }
@@ -182,13 +183,11 @@ function observe (emitter, eventName) {
 const ui = buildElement('div',
   buildElement('span', 'This is a test'),
   buildElement('span', 'This is another test'),
-  buildElement('div', {
-    style: {
-      backgroundColor: observe('backgroundColor').attach(stateEvents)
-    }
+  buildElement('button', {
+    title: observe('title').on('change', console.log.bind(null, 'CAUGHT::: ')).attach(stateEvents)
   }, 'I am pretty')
-  .on('click', () => {
-    changeState(state, 'backgroundColor', 'yellow')
-  })
+    .on('click', () => {
+      changeState(state, 'title', 'blue')
+    })
 )
 ```
