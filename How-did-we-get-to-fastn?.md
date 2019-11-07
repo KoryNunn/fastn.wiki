@@ -1,7 +1,8 @@
+# How did we get to fastn?
+
+## How do we put something on the screen
+
 ```javascript
-/*
-  How do we put something on the screen
-*/
 const container = document.createElement('div')
 const el1 = document.createElement('span')
 el1.textContent = 'This is a test'
@@ -11,37 +12,44 @@ el2.textContent = 'This is another test'
 
 container.appendChild(el1)
 container.appendChild(el2)
+```
 
-/*
-  But, this get's annoying and verbose
-  Let's make a helper
-*/
+
+## But, this get's annoying and verbose, Let's make a helper
+
+```javascript
 const container = buildElement('div')
 const el1 = buildElement('span', { textContent: 'This is a test'})
 const el2 = buildElement('span', { textContent: 'This is another test'})
 
 container.appendChild(el1)
 container.appendChild(el2)
+```
 
-/*
-  But what if we could nest our elements
-*/
+
+## But what if we could nest our elements
+
+```javascript
 const ui = buildElement('div',
   buildElement('span', { textContent: 'This is a test' }),
   buildElement('span', { textContent: 'This is another test' })
 )
+```
 
-/*
-  Since textContent is acctually a child, let's put in text
-*/
+
+## Since textContent is acctually a child, let's put in text
+
+```javascript
 const ui = buildElement('div',
   buildElement('span', 'This is a test'),
   buildElement('span', 'This is another test')
 )
+```
 
-/*
-  But I want properties
-*/
+
+## But I want properties
+
+```javascript
 const colouredEl = buildElement('div', 'I am pretty')
 colouredEl.style.backgroundColor = 'yellow'
 const ui = buildElement('div',
@@ -49,10 +57,12 @@ const ui = buildElement('div',
   buildElement('span', 'This is another test'),
   colouredEl
 )
+```
 
-/*
-  Why can't I do this inline?
-*/
+
+## Why can't I do this inline?
+
+```javascript
 const ui = buildElement('div',
   buildElement('span', 'This is a test'),
   buildElement('span', 'This is another test'),
@@ -62,10 +72,12 @@ const ui = buildElement('div',
     }
   }, 'I am pretty')
 )
+```
 
-/*
-  And update the UI when events happen
-*/
+
+## And update the UI when events happen
+
+```javascript
 
 const ui = buildElement('div',
   buildElement('span', 'This is a test'),
@@ -79,10 +91,12 @@ const ui = buildElement('div',
     this.element.style.backgroundColor = 'blue'
   })
 )
+```
 
-/*
-  But Rather than updating directly, we should bind to state
-*/
+
+## But Rather than updating directly, we should bind to state
+
+```javascript
 const state = {
   backgroundColor: 'yellow'
 }
@@ -100,83 +114,6 @@ const ui = buildElement('div',
   .on('click', () => {
     state.backgroundColor = 'yellow'
     syncBackgroundColor.emit('change', state.backgroundColor)
-  })
-)
-
-/*
-  But I don't want to manually emit every time I change state
-*/
-const state = {
-  backgroundColor: 'yellow'
-}
-
-const stateEvents = new EventEmitter()
-
-function changeState(state, property, newValue) {
-  state[property] = newValue || state[property]
-  stateEvents.emit('change', state[property])
-}
-
-function observe (emitter, eventName) {
-  const localEventEmitter = new EventEmitter()
-  emitter.addEventListener(eventName, newValue => {
-    localEventEmitter.emit('change', newValue)
-  })
-  return localEventEmitter
-}
-
-const ui = buildElement('div',
-  buildElement('span', 'This is a test'),
-  buildElement('span', 'This is another test'),
-  buildElement('div', {
-    style: {
-      backgroundColor: observe(stateEvents, 'backgroundColor')
-    }
-  }, 'I am pretty')
-  .on('click', () => {
-    changeState(state, 'backgroundColor', 'yellow')
-  })
-)
-
-/*
-  But, I don't have my data yet
-*/
-const state = {
-  backgroundColor: 'yellow'
-}
-
-const stateEvents = new EventEmitter()
-
-function changeState(state, property, newValue) {
-  state[property] = newValue || state[property]
-  stateEvents.emit('change', state[property])
-}
-
-function observe (emitter, eventName) {
-  const localEventEmitter = new EventEmitter()
-  let currentEmitter
-  const onChange = newValue => {
-    localEventEmitter.emit('change', newValue)
-  }
-  localEventEmitter.attach = emitter => {
-    if(currentEmitter){
-      currentEmitter.removeListener('change', onChange)
-    }
-    emitter.addEventListener(eventName, onChange)
-  }
-  return localEventEmitter
-}
-
-const ui = buildElement('div',
-  buildElement('span', 'This is a test'),
-  buildElement('span', 'This is another test'),
-  buildElement('div', {
-    style: {
-      backgroundColor: observe('backgroundColor').attach(stateEvents)
-    }
-  }, 'I am pretty')
-  .on('click', () => {
-    changeState(state, 'backgroundColor', 'yellow')
   })
 )
 ```
