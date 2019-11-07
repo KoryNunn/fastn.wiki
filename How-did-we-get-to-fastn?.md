@@ -1,3 +1,4 @@
+# Element Creation
 ## How do we put something on the screen
 
 ```javascript
@@ -12,7 +13,6 @@ container.appendChild(el1)
 container.appendChild(el2)
 ```
 
-
 ## But, this get's annoying and verbose, Let's make a helper
 
 ```javascript
@@ -24,7 +24,6 @@ container.appendChild(el1)
 container.appendChild(el2)
 ```
 
-
 ## But what if we could nest our elements
 
 ```javascript
@@ -34,16 +33,15 @@ const ui = buildElement('div',
 )
 ```
 
-
-## Since textContent is acctually a child, let's put in text
+## Since textContent is actually a child, let's put in text
 
 ```javascript
 const ui = buildElement('div',
   buildElement('span', 'This is a test'),
   buildElement('span', 'This is another test')
 )
-```
 
+```
 
 ## But I want properties
 
@@ -56,7 +54,6 @@ const ui = buildElement('div',
   colouredEl
 )
 ```
-
 
 ## Why can't I do this inline?
 
@@ -72,11 +69,10 @@ const ui = buildElement('div',
 )
 ```
 
-
+# Events
 ## And update the UI when events happen
 
 ```javascript
-
 const ui = buildElement('div',
   buildElement('span', 'This is a test'),
   buildElement('span', 'This is another test'),
@@ -91,7 +87,7 @@ const ui = buildElement('div',
 )
 ```
 
-
+# State
 ## But Rather than updating directly, we should bind to state
 
 ```javascript
@@ -112,6 +108,87 @@ const ui = buildElement('div',
   .on('click', () => {
     state.backgroundColor = 'yellow'
     syncBackgroundColor.emit('change', state.backgroundColor)
+  })
+)
+
+```
+
+## But I don't want to manually emit every time I change state
+
+```javascript
+const state = {
+  backgroundColor: 'yellow'
+}
+
+const stateEvents = new EventEmitter()
+
+function changeState(state, property, newValue) {
+  state[property] = newValue || state[property]
+  stateEvents.emit('change', state[property])
+}
+
+function observe (emitter, eventName) {
+  const localEventEmitter = new EventEmitter()
+  emitter.addEventListener(eventName, newValue => {
+    localEventEmitter.emit('change', newValue)
+  })
+  return localEventEmitter
+}
+
+const ui = buildElement('div',
+  buildElement('span', 'This is a test'),
+  buildElement('span', 'This is another test'),
+  buildElement('div', {
+    style: {
+      backgroundColor: observe(stateEvents, 'backgroundColor')
+    }
+  }, 'I am pretty')
+  .on('click', () => {
+    changeState(state, 'backgroundColor', 'yellow')
+  })
+)
+
+```
+
+## But, I don't have my data yet
+
+```javascript
+const state = {
+  backgroundColor: 'yellow'
+}
+
+const stateEvents = new EventEmitter()
+
+function changeState(state, property, newValue) {
+  state[property] = newValue || state[property]
+  stateEvents.emit('change', state[property])
+}
+
+function observe (emitter, eventName) {
+  const localEventEmitter = new EventEmitter()
+  let currentEmitter
+  const onChange = newValue => {
+    localEventEmitter.emit('change', newValue)
+  }
+  localEventEmitter.attach = emitter => {
+    if(currentEmitter){
+      currentEmitter.removeListener('change', onChange)
+    }
+    emitter.addEventListener(eventName, onChange)
+  }
+  return localEventEmitter
+}
+
+const ui = buildElement('div',
+  buildElement('span', 'This is a test'),
+  buildElement('span', 'This is another test'),
+  buildElement('div', {
+    style: {
+      backgroundColor: observe('backgroundColor').attach(stateEvents)
+    }
+  }, 'I am pretty')
+  .on('click', () => {
+    changeState(state, 'backgroundColor', 'yellow')
   })
 )
 ```
