@@ -194,3 +194,64 @@ const ui = fastn('div',
 ```
 
 ## But wait! State has been hard coded into the observe function
+```
+TODO: Do without concept of inheriting state (ie firmness)
+      Because we use fastn (maybe too soon) which has firmness built in
+```
+
+## But, I want to attach at multiple levels of my ui
+
+```javascript
+const state = {
+  title: 'yellow'
+}
+
+const stateEvents = new EventEmitter()
+stateEvents.get = path => {
+  if(path === '.'){
+    return state
+  }
+
+  return state[path]
+}
+
+function changeState(state, property, newValue) {
+  state[property] = newValue || state[property]
+  stateEvents.emit(property, state[property])
+}
+
+function observe (eventName) {
+  const localEventEmitter = new EventEmitter()
+  let currentEmitter
+  let currentFirmness = 0
+  const onChange = newValue => {
+    localEventEmitter.emit('change', newValue)
+  }
+  localEventEmitter.attach = (emitter, firmness = Infinity) => {
+    if(firmness >= currentFirmness){
+      currentFirmness = firmness
+
+      if(currentEmitter){
+        currentEmitter.removeListener('change', onChange)
+      }
+      currentEmitter = emitter
+      currentEmitter.on(eventName, onChange)
+    }
+
+    localEventEmitter.emit('change', currentEmitter.get(eventName))
+    return localEventEmitter
+  }
+  return localEventEmitter
+}
+
+const ui = buildElement('div',
+  buildElement('span', 'This is a test'),
+  buildElement('span', 'This is another test'),
+  buildElement('button', {
+    title: observe('title').attach(stateEvents)
+  }, 'I am pretty')
+    .on('click', () => {
+      changeState(state, 'title', 'blue')
+    })
+)
+```
