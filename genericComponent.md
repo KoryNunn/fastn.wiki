@@ -10,9 +10,9 @@ var divComponent = fastn('div', {
 
     // Every property in settings will be set on the rendered DOM element.
 
-    anything: 10, // decideds between assing `anything` as a property or using setAttribute to set 10.
+    anything: 10, // decides between passing `anything` as a property or using setAttribute to set 10.
 
-    // Some properties have helpers around them to make them more convient:
+    // Some properties have helpers around them to make them more convenient:
 
     class: ['a', 'b', 'c'] // Accepts a string or array of strings.
 
@@ -37,6 +37,14 @@ var divComponent = fastn('div', {
         If you need anything more complicated, you should use `component.on('domevent', handler)`
     */
     domevent: 'fastnPropertyName:elementPropertyName'
+
+    /*
+        Alternatively you can set a dom event property as a function, which
+        is the same as calling `.on('eventName', handler)`
+    */
+    onclick: function (event) {
+        console.log(scope.get('something'))
+    }
 })
 // For more complex event handling:
 .on('domevent (click, change, mousemove etc...)', function(event){
